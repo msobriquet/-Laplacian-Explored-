@@ -1,8 +1,8 @@
-import { useRef, useState, useMemo, useEffect, useLayoutEffect, MouseEvent } from 'react';
+import { useRef, useState } from 'react'; //add useMemo if you wanna use it
 //import { Matrix, matrix, subtract, flatten, column, eigs} from "mathjs";
-import { Matrix, EigenvalueDecomposition } from 'ml-matrix';
+//import { Matrix, EigenvalueDecomposition } from 'ml-matrix';
 import './App.css';
-import * as d3 from "d3";
+//import * as d3 from "d3";
 
 //useState is helpful because if that variable changed then React automatically re-renders it. 
 //the upper-level function needs to modify the graph state, so it is better if its held higher up in the hierachy and passed down to GraphSVG
@@ -31,7 +31,6 @@ type DragEdge = {
 export default function App() {
   const [vertices, setVertices] = useState<Vertex[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
-  const [hasGraph, setHasGraph] = useState(false);
 
   function addVertex(vertex: Vertex): void {
     setVertices(prev => [...prev, vertex]);
@@ -44,11 +43,6 @@ export default function App() {
   function eraseGraph() {
     setVertices([]);
     setEdges([]);
-    hasGraphHelper(false);
-  }
-
-  function hasGraphHelper(bool: boolean): void {
-    setHasGraph(bool);
   }
 
   //use vertices and edges states to calculate matrix data
@@ -56,7 +50,7 @@ export default function App() {
 
   //TODO: first need to number the vertices for the user; already can use order inputted as number 
 
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
     <div className='App'>
@@ -69,7 +63,6 @@ export default function App() {
         addVertex={addVertex}
         edges={edges}
         addEdge={addEdge}
-        hasGraphHelper={hasGraphHelper}
       >
       </GraphSVG>
       <button 
@@ -78,12 +71,11 @@ export default function App() {
       >
         Erase Graph
       </button>
-      {/* {hasGraph && (
         <DegreeMatrix 
           vertices={vertices}
         >
         </DegreeMatrix>
-      )} */}
+      
     </div>
   )
 }
@@ -204,11 +196,10 @@ type GraphProps = {
   addVertex: (vertex: Vertex) => void;
   edges: Edge[];
   addEdge: (edge: Edge) => void;
-  hasGraphHelper: (bool: boolean) => void;
 }
 
 //the curly braces means "take this property out of the props object im recieving"
-function GraphSVG({vertices, addVertex, edges, addEdge, hasGraphHelper}: GraphProps) {
+function GraphSVG({vertices, addVertex, edges, addEdge}: GraphProps) {
   const ref = useRef<SVGSVGElement>(null);
   
   //const graph: Graph = {vertices}; recreated each render which shouldn't happen
@@ -244,8 +235,6 @@ function GraphSVG({vertices, addVertex, edges, addEdge, hasGraphHelper}: GraphPr
     //vertices.push() returns the new length of the array, not the new array.
     const newVertex = {incEdges: [], x_coord: x, y_coord: y};
     addVertex(newVertex);
-
-    hasGraphHelper(true);
   }
 
   //when you click on a vertex
