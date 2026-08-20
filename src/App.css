@@ -179,7 +179,45 @@
 
 svg {
   background-color: rgb(215, 147, 252);
+  border: 1px solid black;
   width: 100%;
   height: 100%;
   margin: 0;
 } 
+
+.sidebar {
+  position: absolute;
+  background-color: rgba(51, 13, 53, 0.899);
+  margin: 15px;
+}
+
+.sidebar p {
+  font-family:'Trebuchet MS';
+  color: antiquewhite;
+  font-size: 17px;
+  padding: 5px;
+  padding-left: 10px;
+}
+
+.sidebar a {
+  color:rgb(182, 242, 242);
+}
+
+button {
+  font-size: 15px;
+  padding: 3px;
+  margin: 10px;
+  justify-content: left;
+}
+
+.matrix {
+  font-size: 25px;
+  color: aliceblue;
+  margin: 5px;
+  display: inline-block;
+}
+
+.matrix::before {
+  content: "[";
+  margin-right: 10px;
+}

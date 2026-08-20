@@ -17,3 +17,49 @@ woah ok this is refering to useLayoutEffect vs useEffect: The signature is ident
 posibly do the calculations in python since the libraries are better 
 
 use onClick cause we dont need left clicks only right clicks
+
+dont think in terms of loops, think in terms of events
+react re-renders whenever you call setState
+
+
+// function Matrix (mat: Matrix) {
+//   const order = mat.size;
+//   const arr = flatten(mat);
+
+
+//   return (
+//     <>
+
+//     </>
+//   );
+// }
+
+
+// export default function App() {
+//   //const [count, setCount] = useState(0)
+
+//   const adj: Matrix = new Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 0]]);
+//   const degree: Matrix = new Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 0]]);
+//   // const adj: Matrix = new Matrix([[0, 1, 0], [1, 0, 1], [0, 1, 0]]);
+//   // const degree: Matrix = new Matrix([[1, 0, 0], [0, 2, 0], [0, 0, 1]]);
+
+//   const lap = Matrix.subtract(degree, adj);
+
+//   const result = new EigenvalueDecomposition(lap);
+
+//   // const eigenvalues = result.values;
+//   // const eigenvectors = result.eigenvectors;
+//   // console.log(eigenvectors);
+
+//    console.log(result.eigenvectorMatrix);
+
+
+
+// type Graph = {
+//   vertices: Vertex[],
+//   degMatrix?: Matrix,
+//   adjMatrix?: Matrix,
+//   lapMatrix?: Matrix
+// };
+
+npm run dev
